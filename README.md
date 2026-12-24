@@ -67,7 +67,7 @@ ResNet-18 извлекает признаки, полносвязная сеть
 
 ## Воспроизведение
 
-В полном архиве находятся веса и данные. Для инференса достаточно установить зависимости из requirements.txt и выполнить из корня проекта следующие команды. В среде без графического окна установите MUJOCO_GL=egl для GPU или MUJOCO_GL=osmesa для CPU с установленной OSMesa.
+Веса и датасеты хранятся в Git LFS. После клонирования репозитория выполните `git lfs pull`. В ZIP-архиве для сдачи файлы уже распакованы из LFS. Для инференса достаточно установить зависимости из requirements.txt и выполнить из корня проекта следующие команды. В среде без графического окна установите MUJOCO_GL=egl для GPU или MUJOCO_GL=osmesa для CPU с установленной OSMesa.
 
 ```bash
 python3 -m pytest -q tests
@@ -84,4 +84,13 @@ python3 train_bc.py --train_dir dataset/train_1k --eval_dir dataset/eval --exp_n
 tensorboard --logdir logs
 ```
 
-Программа summarize.py проверяет журналы из results и пересчитывает таблицы comparison.csv и episodes.csv по ним и loss.csv. Код продолжения обучения в Kaggle находится в kaggle/. Этапы ручного управления и сбора описаны в [инструкции курса](COURSE.md). Для просмотра эпизода выполните `python3 visualize_episode.py dataset/demo/episode_0000.npz` после генерации файла.
+Для интерактивного запуска откройте [train_bc.ipynb](train_bc.ipynb) из корня проекта. Команда `python3 summarize.py` сверяет 150 записей в журналах с итоговыми значениями SR и обновляет таблицы в results.
+
+## Демонстрационный эпизод
+
+В терминале контейнера с графическим интерфейсом запустите `python3 teleop.py --save_dir dataset/manual` для ручного управления. Для автоматической демонстрации и просмотра кадров выполните следующие команды.
+
+```bash
+python3 collect_data.py --checkpoint checkpoints/rl_expert.pt --num_episodes 1 --save_dir dataset/demo --seed 42 --only_success
+python3 visualize_episode.py dataset/demo/episode_0000.npz
+```
